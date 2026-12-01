@@ -59,6 +59,11 @@ flow totals. `MapState` is the state-name field aligned to the bundled ADM1
 boundary properties. State boundary source and license information are in
 `data/geo/ATTRIBUTION.txt`.
 
+The local Power BI Desktop report is `powerbi/PhonePePulseAnalytics.pbix`.
+Open it in Power BI Desktop; its source is the prepared fact table above.
+The report includes an indicator selector, annual trend, headline card, and
+state comparison. Use the indicator selector to change the measure shown.
+
 ## Included indicators
 
 The indicator selector includes transaction count, transaction value, average
