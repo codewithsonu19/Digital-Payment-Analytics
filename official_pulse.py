@@ -328,9 +328,9 @@ def _make_map(state_values: pd.DataFrame, column: str, *, currency: bool) -> pdk
         else (view[column] - minimum) / (maximum - minimum)
     )
     view["radius_m"] = 14000 + view["normalized"].pow(0.5) * 52000
-    view["color_r"] = (211 - view["normalized"] * 122).round().astype(int)
-    view["color_g"] = (187 - view["normalized"] * 148).round().astype(int)
-    view["color_b"] = (245 - view["normalized"] * 83).round().astype(int)
+    view["color_r"] = (176 - view["normalized"] * 160).round().astype(int)
+    view["color_g"] = (232 - view["normalized"] * 111).round().astype(int)
+    view["color_b"] = (224 - view["normalized"] * 102).round().astype(int)
     view["value_label"] = view[column].map(
         lambda value: _format_number(value, currency=currency)
     )
@@ -373,7 +373,7 @@ def _bar_chart(
     )
     return (
         alt.Chart(frame)
-        .mark_bar(color="#6d28d9", cornerRadiusEnd=5)
+        .mark_bar(color="#117c8a", cornerRadiusEnd=5)
         .encode(
             x=alt.X(
                 f"{value_column}:Q",
@@ -397,8 +397,8 @@ def render_official_dashboard() -> None:
     st.markdown(
         """
         <div class="hero">
-          <h1>PhonePe Pulse · Official data</h1>
-          <p>Explore official transaction, user, and merchant measures by quarter.</p>
+          <h1>India Digital Payments Explorer</h1>
+          <p>Official PhonePe Pulse data · transactions, users, and merchants by quarter.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -412,7 +412,7 @@ def render_official_dashboard() -> None:
         return
 
     years = list(range(latest_year, FIRST_YEAR - 1, -1))
-    st.sidebar.title("Official PhonePe Pulse")
+    st.sidebar.title("Official data source")
     selected_year = st.sidebar.selectbox(
         "Reporting year", years, index=0, key="official_year"
     )

@@ -1,11 +1,16 @@
-# PhonePe Pulse interactive dashboard
+# India Digital Payments Explorer
 
-An interactive Streamlit dashboard with two separate data modes:
+An independently developed Streamlit analytics dashboard with two separate data
+modes:
 
 - The supplied 2018–2022 CSV snapshot, with state exploration, district rankings,
   device-brand views, quarterly trends, and year-over-year KPIs.
 - The current official PhonePe Pulse JSON repository, with transactions, users,
   merchant measures, categories, and top state/district views.
+
+The dashboard's code and interface are original; the official mode reads
+PhonePe's separately licensed public data and clearly attributes that source.
+It does not include or reproduce PhonePe's application code or interface.
 
 The official data's CDLA-Permissive-2.0 agreement is included at
 [`docs/CDLA-Permissive-2.0.txt`](docs/CDLA-Permissive-2.0.txt). Official-mode

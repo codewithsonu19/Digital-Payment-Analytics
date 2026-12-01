@@ -31,8 +31,8 @@ DISTRICT_METRICS = [
 ]
 
 st.set_page_config(
-    page_title="PhonePe Pulse | India Digital Payments",
-    page_icon="📱",
+    page_title="India Digital Payments Explorer",
+    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -40,21 +40,21 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    :root { --pulse-purple: #6d28d9; }
-    .stApp { background: #f7f5fb; }
-    [data-testid="stSidebar"] { background: #f0ebf8; }
+    :root { --accent-teal: #117c8a; }
+    .stApp { background: #f4f7f8; }
+    [data-testid="stSidebar"] { background: #eaf2f2; }
     .hero {
         padding: 1.6rem 1.8rem;
         border-radius: 18px;
         color: white;
-        background: linear-gradient(115deg, #3b146b 0%, #6824a5 58%, #9b4de0 100%);
+        background: linear-gradient(115deg, #17324d 0%, #117c8a 58%, #35a69a 100%);
         margin-bottom: 1.2rem;
     }
     .hero h1 { margin: 0 0 .35rem 0; font-size: 2rem; }
-    .hero p { margin: 0; color: #eee2ff; }
+    .hero p { margin: 0; color: #e1f4ef; }
     [data-testid="stMetric"] {
         background: white;
-        border: 1px solid #e8e1f1;
+        border: 1px solid #dbe8e8;
         border-radius: 14px;
         padding: .9rem 1rem;
     }
@@ -178,9 +178,9 @@ def make_map(state_values: pd.DataFrame, metric_name: str) -> pdk.Deck | None:
     else:
         view["normalized"] = (view["metric_value"] - low) / (high - low)
     view["radius_m"] = 14000 + view["normalized"].pow(0.5) * 52000
-    view["color_r"] = (211 - view["normalized"] * 122).round().astype(int)
-    view["color_g"] = (187 - view["normalized"] * 148).round().astype(int)
-    view["color_b"] = (245 - view["normalized"] * 83).round().astype(int)
+    view["color_r"] = (176 - view["normalized"] * 160).round().astype(int)
+    view["color_g"] = (232 - view["normalized"] * 111).round().astype(int)
+    view["color_b"] = (224 - view["normalized"] * 102).round().astype(int)
     view["value_label"] = view["metric_value"].map(
         lambda value: metric_format(value, metric_name)
     )
@@ -265,8 +265,8 @@ st.sidebar.caption(
 st.markdown(
     """
     <div class="hero">
-      <h1>PhonePe Pulse · India’s digital payments</h1>
-      <p>Explore transaction activity, reported users, device mix, and district leaders.</p>
+      <h1>India Digital Payments Explorer</h1>
+      <p>Independent analysis of supplied and licensed PhonePe Pulse datasets.</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -426,7 +426,7 @@ with map_tab:
             value_axis = alt.Axis(format=".0%") if metric_kind == "device_brand_share" else alt.Axis(format="~s")
             chart = (
                 alt.Chart(chart_data)
-                .mark_bar(color="#6d28d9", cornerRadiusEnd=5)
+                .mark_bar(color="#117c8a", cornerRadiusEnd=5)
                 .encode(
                     x=alt.X(
                         "metric_value:Q",
@@ -454,7 +454,7 @@ with trends_tab:
     else:
         trend_chart = (
             alt.Chart(trend)
-            .mark_line(color="#6d28d9", point=alt.OverlayMarkDef(color="#9b4de0"))
+            .mark_line(color="#117c8a", point=alt.OverlayMarkDef(color="#35a69a"))
             .encode(
                 x=alt.X("period:T", title="Quarter"),
                 y=alt.Y("metric_value:Q", title=selected_metric, axis=alt.Axis(format="~s")),
@@ -521,7 +521,7 @@ with trends_tab:
             category_data["metric_value"] = category_data[category_value]
         category_chart = (
             alt.Chart(category_data)
-            .mark_bar(color="#8b5cf6", cornerRadiusEnd=5)
+            .mark_bar(color="#35a69a", cornerRadiusEnd=5)
             .encode(
                 x=alt.X("metric_value:Q", title=selected_metric, axis=alt.Axis(format="~s")),
                 y=alt.Y("trans_type:N", sort="-x", title=None),
