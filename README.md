@@ -44,6 +44,21 @@ The prepared copies are written to `data/processed` with display-ready state and
 district names, a stable state slug, and consistent column names. The dashboard
 continues to load the unchanged files in `data/raw`.
 
+For the Power BI model, build a long-form fact table from the same validated raw
+files:
+
+```powershell
+python prepare_powerbi_data.py
+```
+
+This writes `data/powerbi/phonepe_facts.csv`. It keeps all 12 supplied indicators
+in one table, preserves transaction category/brand/district dimensions, stores
+weighted average-ticket numerators and denominators, and labels user/brand
+measures as point-in-time snapshots so quarter snapshots are not mistaken for
+flow totals. `MapState` is the state-name field aligned to the bundled ADM1
+boundary properties. State boundary source and license information are in
+`data/geo/ATTRIBUTION.txt`.
+
 ## Included indicators
 
 The indicator selector includes transaction count, transaction value, average
@@ -75,6 +90,8 @@ downloadable state and district tables.
   is selected. User measures use the latest available quarter in the selected
   year to avoid adding quarterly snapshots together.
 - The basemap may require an internet connection to retrieve its tiles.
+- The supplied 2018–2022 data does not contain PhonePe revenue. Transaction
+  value is payment volume and must not be interpreted as revenue.
 
 ## Tests
 

@@ -1,0 +1,16 @@
+India state boundary data
+
+Source: DataMeet India community, distributed through geoBoundaries
+Dataset: geoBoundaries-IND-ADM1
+Administrative level: ADM1 (state/union territory), 36 features
+Boundary vintage: 2011
+License: Creative Commons Attribution 2.5 India (CC BY 2.5 IN)
+
+Source metadata: https://www.geoboundaries.org/
+Download metadata: https://www.geoboundaries.org/api/current/gbOpen/IND/ADM1/
+Boundary file: india_states.topojson
+
+The boundary file is included for the project's Power BI Shape Map. Attribute
+the DataMeet India community and retain this license notice when redistributing
+the boundary data. The boundaries are not PhonePe data and are not represented
+as a current legal or administrative authority.

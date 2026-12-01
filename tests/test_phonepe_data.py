@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from prepare_powerbi_data import prepare_powerbi_data
 from prepare_datasets import prepare_datasets
 from phonepe_data import load_datasets, metric_breakdown, metric_by_state, metric_trend, yoy_change
 
@@ -120,6 +121,31 @@ class PhonePeDataTests(unittest.TestCase):
         self.assertIn("transaction_value_inr", prepared.columns)
         self.assertEqual(prepared["state"].iloc[0], "Andhra Pradesh")
         self.assertEqual(prepared["state_slug"].iloc[0], "andhra-pradesh")
+
+    def test_powerbi_export_keeps_weighted_ratios_and_snapshot_types(self) -> None:
+        output_file = self.data_path / "powerbi" / "facts.csv"
+        row_count = prepare_powerbi_data(self.data_path, output_file)
+        facts = pd.read_csv(output_file)
+        self.assertEqual(row_count, len(facts))
+
+        tickets = facts.loc[
+            (facts["Indicator"] == "Average ticket size (INR)")
+            & (facts["Year"] == 2020)
+        ]
+        self.assertEqual(tickets["Numerator"].sum(), 300)
+        self.assertEqual(tickets["Denominator"].sum(), 5)
+        self.assertTrue((tickets["MeasureType"] == "Ratio").all())
+
+        users = facts.loc[facts["Indicator"] == "Registered users"]
+        self.assertTrue((users["MeasureType"] == "Snapshot").all())
+        self.assertEqual(users.iloc[0]["Value"], 100)
+        self.assertEqual(users.iloc[0]["MapState"], "Andhra Pradesh")
+
+        share = facts.loc[
+            (facts["Indicator"] == "Leading device brand share (%)")
+            & (facts["Brand"] == "Brand A")
+        ].iloc[0]
+        self.assertEqual(share["Value"], 60)
 
 
 if __name__ == "__main__":
