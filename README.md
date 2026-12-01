@@ -1,8 +1,15 @@
 # PhonePe Pulse interactive dashboard
 
-An interactive Streamlit dashboard built from the six supplied PhonePe Pulse CSV
-datasets. It provides state-level geographic exploration, district rankings,
-quarterly trends, device-brand views, and year-over-year KPIs.
+An interactive Streamlit dashboard with two separate data modes:
+
+- The supplied 2018–2022 CSV snapshot, with state exploration, district rankings,
+  device-brand views, quarterly trends, and year-over-year KPIs.
+- The current official PhonePe Pulse JSON repository, with transactions, users,
+  merchant measures, categories, and top state/district views.
+
+The official data's CDLA-Permissive-2.0 agreement is included at
+[`docs/CDLA-Permissive-2.0.txt`](docs/CDLA-Permissive-2.0.txt). Official-mode
+state exports are packaged with the agreement in a ZIP file.
 
 ## Run locally
 
@@ -22,8 +29,6 @@ quarterly trends, device-brand views, and year-over-year KPIs.
 The six source CSVs are in `data/raw`. The app validates their presence and
 required columns when it loads.
 
-The original project brief is included at
-[`docs/PHONEPE_DATA_VISUALISATION_BRIEF.pdf`](docs/PHONEPE_DATA_VISUALISATION_BRIEF.pdf).
 To create normalized, BI-friendly copies without changing the source CSVs, run:
 
 ```powershell
@@ -47,7 +52,14 @@ downloadable state and district tables.
 ## Data interpretation and limitations
 
 - The supplied files are a historical snapshot (2018–2022), not a live feed.
-  The dashboard does not connect to a continuously refreshed PhonePe source.
+- Select **Official PhonePe Pulse (live JSON)** in the sidebar to use the
+  upstream repository. It requires internet access and caches downloaded
+  responses for up to six hours. The source data is licensed under
+  [CDLA-Permissive-2.0](https://github.com/PhonePe/pulse/blob/main/LICENSE).
+- The official repository has restated historical periods and a revised
+  transaction-category scheme. Its series is kept separate from the supplied
+  CSV snapshot; do not combine or compare values across those sources.
+- The official source reports registered merchants as a life-to-date measure.
 - The source tables do not include coordinates or polygon boundaries.
   Geographic markers therefore use approximate state centroids; district
   exploration is shown as rankings rather than district-boundary maps.

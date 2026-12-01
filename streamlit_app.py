@@ -208,6 +208,21 @@ def make_map(state_values: pd.DataFrame, metric_name: str) -> pdk.Deck | None:
     )
 
 
+source_mode = st.sidebar.radio(
+    "Data source",
+    ["Supplied CSV snapshot", "Official PhonePe Pulse (live JSON)"],
+    help=(
+        "The official JSON mode uses the latest upstream data schema. "
+        "It is kept separate from the older supplied CSV snapshot."
+    ),
+)
+if source_mode == "Official PhonePe Pulse (live JSON)":
+    from official_pulse import render_official_dashboard
+
+    render_official_dashboard()
+    st.stop()
+
+
 try:
     datasets = get_datasets(str(DATA_DIR))
 except (FileNotFoundError, ValueError) as error:
