@@ -1,0 +1,68 @@
+# PhonePe Pulse interactive dashboard
+
+An interactive Streamlit dashboard built from the six supplied PhonePe Pulse CSV
+datasets. It provides state-level geographic exploration, district rankings,
+quarterly trends, device-brand views, and year-over-year KPIs.
+
+## Run locally
+
+1. Use Python 3.10 or later.
+2. Install dependencies:
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
+3. Start the dashboard from this directory:
+
+   ```powershell
+   streamlit run streamlit_app.py
+   ```
+
+The six source CSVs are in `data/raw`. The app validates their presence and
+required columns when it loads.
+
+The original project brief is included at
+[`docs/PHONEPE_DATA_VISUALISATION_BRIEF.pdf`](docs/PHONEPE_DATA_VISUALISATION_BRIEF.pdf).
+To create normalized, BI-friendly copies without changing the source CSVs, run:
+
+```powershell
+python prepare_datasets.py
+```
+
+The prepared copies are written to `data/processed` with display-ready state and
+district names, a stable state slug, and consistent column names. The dashboard
+continues to load the unchanged files in `data/raw`.
+
+## Included indicators
+
+The indicator selector includes transaction count, transaction value, average
+ticket size, registered users, district transaction count/value/registered
+users, device-brand users and share, and the three top-district measures.
+Filters cover reporting year, quarter, state/union territory, transaction
+category, and device brand. The dashboard also includes KPI cards, YoY
+comparison, state-level map markers, quarterly trends, category charts, and
+downloadable state and district tables.
+
+## Data interpretation and limitations
+
+- The supplied files are a historical snapshot (2018–2022), not a live feed.
+  The dashboard does not connect to a continuously refreshed PhonePe source.
+- The source tables do not include coordinates or polygon boundaries.
+  Geographic markers therefore use approximate state centroids; district
+  exploration is shown as rankings rather than district-boundary maps.
+- Transaction value means the reported value of payments, not PhonePe revenue.
+- Device-brand counts follow the source's brand-level reporting and are not
+  deduplicated unique people.
+- Transaction amounts and counts are summed across quarters when “All quarters”
+  is selected. User measures use the latest available quarter in the selected
+  year to avoid adding quarterly snapshots together.
+- The basemap may require an internet connection to retrieve its tiles.
+
+## Tests
+
+Run the focused data-processing tests with:
+
+```powershell
+python -m unittest discover -s tests
+```
